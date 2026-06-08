@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ColorFLY</title>
+
+    <!-- Toastify CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-dot"></span>
+          <h1>Paleta<span class="logo-accent">.</span></h1>
+        </div>
+        <p class="tagline">Generador de paletas de color aleatorias</p>
+      </div>
+    </header>
+
+    <main class="main-content" role="main">
+      <!-- Sección de controles -->
+      <section class="controls-section" aria-label="Controles de generación">
+        <div class="controls-card">
+          <div class="control-group">
+            <label for="palette-size" class="control-label"
+              >Tamaño de la paleta</label
+            >
+            <div class="select-wrapper">
+              <select
+                id="palette-size"
+                name="palette-size"
+                aria-label="Seleccionar cantidad de colores"
+              >
+                <option value="6">6 colores</option>
+                <option value="8" selected>8 colores</option>
+                <option value="9">9 colores</option>
+              </select>
+              <span class="select-arrow" aria-hidden="true">↓</span>
+            </div>
+          </div>
+
+          <div class="control-actions">
+            <button
+              id="btn-generate"
+              class="btn btn-primary"
+              aria-label="Generar nueva paleta aleatoria"
+            >
+              <span class="btn-icon" aria-hidden="true">◈</span>
+              Generar paleta
+            </button>
+            <button
+              id="btn-save"
+              class="btn btn-secondary"
+              aria-label="Guardar paleta actual"
+            >
+              <span class="btn-icon" aria-hidden="true">↓</span>
+              Guardar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección de la paleta actual -->
+      <section class="palette-section" aria-label="Paleta de colores generada">
+        <div
+          id="palette-grid"
+          class="palette-grid"
+          role="list"
+          aria-label="Colores de la paleta"
+        >
+          <!-- Las tarjetas se generan dinámicamente desde JS -->
+        </div>
+      </section>
+
+      <!-- Sección de paletas guardadas -->
+      <section
+        class="saved-section"
+        id="saved-section"
+        aria-label="Paletas guardadas"
+      >
+        <div class="saved-header">
+          <h2 class="saved-title">Paletas guardadas</h2>
+          <button
+            id="btn-clear-all"
+            class="btn btn-danger btn-sm"
+            aria-label="Borrar todas las paletas guardadas"
+          >
+            Borrar todo
+          </button>
+        </div>
+        <div
+          id="saved-list"
+          class="saved-list"
+          role="list"
+          aria-label="Lista de paletas guardadas"
+        >
+          <!-- Las paletas guardadas se renderizan desde JS -->
+          <p class="empty-state" id="empty-state">
+            No hay paletas guardadas aún.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <p>
+        Hacé click sobre un color para copiar su HEX &nbsp;·&nbsp; 🔒 para
+        bloquear
+      </p>
+    </footer>
+
+    <!-- Toastify JS -->
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <script src="index.js"></script>
+  </body>
+</html>
